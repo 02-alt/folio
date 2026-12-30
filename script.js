@@ -105,7 +105,8 @@ list.addEventListener("click", (e) => {
     function load(k) {
       i = k;
       const c = pv.clips[i];
-      video.innerHTML = '<source src="' + c.src + '.hevc.mp4" type=\'video/mp4; codecs="hvc1"\'><source src="' + c.src + '.mp4" type="video/mp4">';
+      const v = pv.v ? "?v=" + pv.v : "";   // cache-buster, bumped when the clips are re-recorded
+      video.innerHTML = '<source src="' + c.src + '.hevc.mp4' + v + '" type=\'video/mp4; codecs="hvc1"\'><source src="' + c.src + '.mp4' + v + '" type="video/mp4">';
       video.load();
       mark(i);
       left = SEG;

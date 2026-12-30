@@ -22,6 +22,7 @@ window.PROJECTS = [
     preview: {
       name: "Cabin",
       screen: [32.617, 13.021, 34.766, 133.94],
+      v: 3,   // cache-buster for the clips below
       clips: [
         { label: "Crate", src: "media/cabin-crate" },
         { label: "Album", src: "media/cabin-album" },
