@@ -212,6 +212,7 @@
 
   function overlayOpen() {
     if (document.querySelector(".lightbox.open") || document.fullscreenElement) return true;
+    if (document.querySelector(".ds-stage.is-focus, .ds-stage.is-open")) return true;   // Device Showcase focus mode takes Esc (tool pages)
     var z = document.querySelector(".zoom");
     return !!(z && getComputedStyle(z).display !== "none");
   }

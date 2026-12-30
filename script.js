@@ -15,8 +15,29 @@ function projectImage(p) {
 // Each card is a real link to its case-study page: keyboard-operable for free,
 // works without JS, and supports ⌘/middle-click to open in a new tab.
 const list = document.getElementById("projects");
-list.innerHTML = window.PROJECTS.map(
-  (p) => `
+const COPY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg>';
+
+// A tool's card image: its demo on a dark stage, in a device, with the glass tabs
+// naming what plays (the tool page's own presentation, in miniature).
+function toolStage(p) {
+  const d = p.demo, first = d.items[0];
+  const tabs = d.items.map((it, i) => `<span${i ? "" : ' class="on"'}>${it.label}</span>`).join("");
+  const screen = d.device === "iphone"
+    ? `<video muted playsinline preload="none" poster="${first.poster}" aria-hidden="true"></video>`
+    : d.items.map((it, i) => `<img src="${it.src}" alt="" ${i ? 'loading="lazy" ' : ""}decoding="async"${i ? "" : ' class="on"'} />`).join("");
+  const frame = d.device === "iphone" ? "images/bezel-iphone16.webp?v=2" : "images/bezel-mbp14.webp?v=2";
+  return `<div class="project__image tool-stage tool-stage--${d.device}" role="img" aria-label="${p.name}: ${p.tagline}">
+      <div class="tool-tabs" aria-hidden="true">${tabs}</div>
+      <div class="tool-dev"><div class="tool-dev__screen">${screen}</div><img class="tool-dev__frame" src="${frame}" alt="" /></div>
+    </div>`;
+}
+
+// ---- Build the project list ----
+// Each card is a real link to its case-study page: keyboard-operable for free,
+// works without JS, and supports ⌘/middle-click to open in a new tab.
+// A tool's "Copy prompt" capsule sits beside its link (a button can't live inside one).
+list.innerHTML = window.PROJECTS.map((p) => {
+  const card = `
   <a class="project" data-id="${p.id}" href="${p.page}">
     <div class="project__head">
       <h2 class="project__name">${p.name}</h2>
@@ -25,9 +46,13 @@ list.innerHTML = window.PROJECTS.map(
     <div class="project__year">${p.year}</div>
     <div class="project__tagline">${p.tagline}</div>
     <p class="project__desc">${p.description}</p>
-    ${p.image ? `<div class="project__image">${projectImage(p)}</div>` : ""}
-  </a>`
-).join("");
+    ${p.tool ? toolStage(p) : p.image ? `<div class="project__image">${projectImage(p)}</div>` : ""}
+  </a>`;
+  if (!p.tool) return card;
+  return `<div class="tool-card" data-id="${p.id}">${card}
+    <button type="button" class="tool-copy">${COPY_ICON}<span class="tool-copy__label">Copy prompt</span><kbd class="tool-copy__key" aria-hidden="true">⌘C</kbd></button>
+  </div>`;
+}).join("");
 
 // Navigate to a case-study page, passing the card image's on-screen rect in the
 // URL. The destination page (case.js) uses it to morph its hero in from exactly
@@ -184,6 +209,64 @@ list.addEventListener("click", (e) => {
     card.addEventListener("pointerleave", stop);
     document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
     addEventListener("pagehide", stop);
+  });
+})();
+
+// ---- Tools: the demo plays while the card is on screen, cycling through its
+// items with the glass tabs following; "Copy prompt" (or ⌘C over the card)
+// copies the install prompt. Reduced motion and Save-Data keep the first frame.
+(function () {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection && navigator.connection.saveData);
+  window.PROJECTS.filter((p) => p.tool).forEach((p) => {
+    const wrap = list.querySelector('.tool-card[data-id="' + p.id + '"]');
+    if (!wrap) return;
+    const btn = wrap.querySelector(".tool-copy"), label = btn.querySelector(".tool-copy__label");
+    const copy = () => {
+      const done = () => {
+        btn.classList.add("is-done"); label.textContent = "Copied";
+        clearTimeout(btn._t);
+        btn._t = setTimeout(() => { btn.classList.remove("is-done"); label.textContent = "Copy prompt"; }, 1600);
+      };
+      if (navigator.clipboard) navigator.clipboard.writeText(p.prompt).then(done, () => {});
+    };
+    btn.addEventListener("click", copy);
+    let over = false;
+    wrap.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") over = true; });
+    wrap.addEventListener("pointerleave", () => { over = false; });
+    document.addEventListener("keydown", (e) => {
+      if (!over || !(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey || e.key.toLowerCase() !== "c" || String(getSelection())) return;
+      e.preventDefault(); copy();
+    });
+
+    const d = p.demo, stage = wrap.querySelector(".tool-stage");
+    if (still) { const v = stage.querySelector("video"); if (v && d.still) v.poster = d.still; return; }
+    const tabs = [...stage.querySelectorAll(".tool-tabs span")];
+    let i = 0, on = false, timer = 0;
+    const mark = (k) => tabs.forEach((t, j) => t.classList.toggle("on", j === k));
+    let play, pause;
+    if (d.device === "iphone") {
+      const video = stage.querySelector("video"), v = d.v ? "?v=" + d.v : "";
+      const load = (k) => {
+        i = k; mark(k);
+        const it = d.items[k];
+        video.poster = it.poster;
+        video.innerHTML = `<source src="${it.src}.hevc.mp4${v}" type='video/mp4; codecs="hvc1"'><source src="${it.src}.mp4${v}" type="video/mp4">`;
+        video.load();
+      };
+      video.addEventListener("ended", () => { load((i + 1) % d.items.length); if (on) video.play().catch(() => {}); });
+      play = () => { if (!video.currentSrc && !video.querySelector("source")) load(0); video.play().catch(() => {}); };
+      pause = () => video.pause();
+    } else {
+      const imgs = [...stage.querySelectorAll(".tool-dev__screen img")];
+      const show = (k) => { i = k; mark(k); imgs.forEach((im, j) => im.classList.toggle("on", j === k)); };
+      const tick = () => { timer = setTimeout(() => { show((i + 1) % imgs.length); tick(); }, 2600); };
+      play = () => { clearTimeout(timer); tick(); };
+      pause = () => clearTimeout(timer);
+    }
+    const sync = (vis) => { const run = vis && !document.hidden; if (run === on) return; on = run; on ? play() : pause(); };
+    let visible = false;
+    new IntersectionObserver((es) => { visible = es[es.length - 1].isIntersecting; sync(visible); }, { threshold: 0.5 }).observe(stage);
+    document.addEventListener("visibilitychange", () => sync(visible));
   });
 })();
 

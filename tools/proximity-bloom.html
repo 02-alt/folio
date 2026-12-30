@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proximity Bloom · Tools · Matthieu</title>
+  <meta name="description" content="Proximity Bloom: a Claude Code skill for the NameDrop-style glow, in SwiftUI and Metal. Five styles, haptics, Reduce Motion." />
+  <link rel="canonical" href="https://matthieuc.com/tools/proximity-bloom" />
+
+  <!-- Favicon / touch icon -->
+  <link rel="icon" type="image/png" href="../images/favicon.png" media="(prefers-color-scheme: light)" />
+  <link rel="icon" type="image/png" href="../images/favicon-dark.png" media="(prefers-color-scheme: dark)" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Matthieu" />
+  <meta property="og:title" content="Proximity Bloom · Tools · Matthieu" />
+  <meta property="og:description" content="Proximity Bloom: a Claude Code skill for the NameDrop-style glow, in SwiftUI and Metal. Five styles, haptics, Reduce Motion." />
+  <meta property="og:url" content="https://matthieuc.com/tools/proximity-bloom" />
+  <meta property="og:image" content="https://matthieuc.com/images/social-preview.png" />
+  <meta property="og:image:width" content="4800" />
+  <meta property="og:image:height" content="2520" />
+  <meta property="og:image:alt" content="Matthieu's Portfolio" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Proximity Bloom · Tools · Matthieu" />
+  <meta name="twitter:description" content="Proximity Bloom: a Claude Code skill for the NameDrop-style glow, in SwiftUI and Metal. Five styles, haptics, Reduce Motion." />
+  <meta name="twitter:image" content="https://matthieuc.com/images/social-preview.png" />
+
+  <link rel="preload" href="../fonts/Inter-opsz-wght-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <!-- Apply the saved appearance before first paint (no light flash in dark mode) -->
+  <script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("theme");if(t==="dark")document.documentElement.dataset.theme="dark";}catch(e){}</script>
+  <link rel="stylesheet" href="../styles.css?v=20" />
+  <link rel="stylesheet" href="../cursor.css?v=1" />
+  <link rel="stylesheet" href="../case.css?v=54" />
+  <link rel="stylesheet" href="../stage.css?v=8" />
+  <link rel="stylesheet" href="../device-showcase.css?v=1" />
+  <link rel="stylesheet" href="../tools.css?v=3" />
+  <link rel="preload" href="../fonts/MyHand.ttf" as="font" type="font/ttf" crossorigin />
+</head>
+<body class="case tool-page" data-project="proximity-bloom" data-root="../">
+  <main class="case-wrap stagecase">
+
+    <div class="case-top">
+      <a class="case-back" href="../">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        Back
+      </a>
+      <span class="case-eyebrow">Tools · Skill · 2026</span>
+    </div>
+
+    <h1 class="case-title">Proximity Bloom</h1>
+    <p class="case-sub">A NameDrop glow for SwiftUI and Metal</p>
+
+    <figure class="tool-hero case-hero">
+      <div class="ds ds--night" data-device="iphone" aria-label="Proximity Bloom, played in five styles on an iPhone" data-sections-label="Styles" data-views-label="Speed">
+        <div class="ds-stage">
+          <div class="ds-device">
+            <div class="ds-screen">
+              <div class="ds-scene is-on" data-section="Ambient Wave" data-view="Real time" data-caption="Ambient Wave: Apple&rsquo;s wave, lit by the album&rsquo;s own colours, with the cover dropping out of the Dynamic Island. Cabin&rsquo;s choice." data-thumb="../images/bloom-thumb-wave.webp">
+                <video muted loop playsinline preload="none" poster="../images/bloom-wave-lock.webp" aria-label="The Ambient Wave bloom in real time: the lock screen blooms into a Received screen with an album">
+                  <source src="../media/bloom-wave.hevc.mp4?v=1" type='video/mp4; codecs="hvc1"'>
+                  <source src="../media/bloom-wave.mp4?v=1" type="video/mp4">
+                </video>
+              </div>
+              <div class="ds-scene" data-section="Ambient Wave" data-view="Slow motion" data-caption="Ambient Wave: Apple&rsquo;s wave, lit by the album&rsquo;s own colours, with the cover dropping out of the Dynamic Island. Cabin&rsquo;s choice." data-thumb="../images/bloom-thumb-wave.webp">
+                <video muted loop playsinline preload="none" data-poster="../images/bloom-wave-lock.webp" aria-label="The Ambient Wave bloom in slow motion: the lock screen blooms into a Received screen with an album">
+                  <source data-src="../media/bloom-wave-slow.hevc.mp4?v=1" type='video/mp4; codecs="hvc1"'>
+                  <source data-src="../media/bloom-wave-slow.mp4?v=1" type="video/mp4">
+                </video>
+              </div>
+              <div class="ds-scene" data-section="Apple" data-view="Real time" data-caption="Apple: white light from the top and a soft ripple, close to NameDrop." data-thumb="../images/bloom-thumb-apple.webp">
+                <video muted loop playsinline preload="none" data-poster="../images/bloom-lock.webp" aria-label="The Apple bloom in real time: the lock screen blooms into a Received screen with an album">
+                  <source data-src="../media/bloom-apple.hevc.mp4?v=1" type='video/mp4; codecs="hvc1"'>
+                  <source data-src="../media/bloom-apple.mp4?v=1" type="video/mp4">
+                </video>
+              </div>
+              <div class="ds-scene" data-section="Apple" data-view="Slow motion" data-caption="Apple: white light from the top and a soft ripple, close to NameDrop." data-thumb="../images/bloom-thumb-apple.webp">
+                <video muted loop playsinline preload="none" data-poster="../images/bloom-lock.webp" aria-label="The Apple bloom in slow motion: the lock screen blooms into a Received screen with an album">
+                  <source data-src="../media/bloom-apple-slow.hevc.mp4?v=1" type='video/mp4; codecs="hvc1"'>
+                  <source data-src="../media/bloom-apple-slow.mp4?v=1" type="video/mp4">
+                </video>
+              </div>
+              <div class="ds-scene" data-section="CRT" data-view="Real time" data-caption="CRT: a thin beam snaps open, like an old TV switching on, with scanlines and a flicker." data-thumb="../images/bloom-thumb-crt.webp">
+                <video muted loop playsinline preload="none" data-poster="../images/bloom-lock.webp" aria-label="The CRT bloom in real time: the lock screen blooms into a Received screen with an album">
+                  <source data-src="../media/bloom-crt.hevc.mp4?v=1" type='video/mp4; codecs="hvc1"'>
+                  <source data-src="../media/bloom-crt.mp4?v=1" type="video/mp4">
+                </video>
+              </div>
+              <div class="ds-scene" data-section="CRT" data-view="Slow motion" data-caption="CRT: a thin beam snaps open, like an old TV switching on, with scanlines and a flicker." data-thumb="../images/bloom-thumb-crt.webp">
+                <video muted loop playsinline preload="none" data-poster="../images/bloom-lock.webp" aria-label="The CRT bloom in slow motion: the lock screen blooms into a Received screen with an album">
+                  <source data-src="../media/bloom-crt-slow.hevc.mp4?v=1" type='video/mp4; codecs="hvc1"'>
+                  <source data-src="../media/bloom-crt-slow.mp4?v=1" type="video/mp4">
+                </video>
+              </div>
+              <div class="ds-scene" data-section="Sky" data-view="Real time" data-caption="Sky: the light tinted with a set sky, rising from the top like a sunrise." data-thumb="../images/bloom-thumb-sky.webp">
+                <video muted loop playsinline preload="none" data-poster="../images/bloom-lock.webp" aria-label="The Sky bloom in real time: the lock screen blooms into a Received screen with an album">
+                  <source data-src="../media/bloom-sky.hevc.mp4?v=1" type='video/mp4; codecs="hvc1"'>
+                  <source data-src="../media/bloom-sky.mp4?v=1" type="video/mp4">
+                </video>
+              </div>
+              <div class="ds-scene" data-section="Sky" data-view="Slow motion" data-caption="Sky: the light tinted with a set sky, rising from the top like a sunrise." data-thumb="../images/bloom-thumb-sky.webp">
+                <video muted loop playsinline preload="none" data-poster="../images/bloom-lock.webp" aria-label="The Sky bloom in slow motion: the lock screen blooms into a Received screen with an album">
+                  <source data-src="../media/bloom-sky-slow.hevc.mp4?v=1" type='video/mp4; codecs="hvc1"'>
+                  <source data-src="../media/bloom-sky-slow.mp4?v=1" type="video/mp4">
+                </video>
+              </div>
+              <div class="ds-scene" data-section="Descent" data-view="Real time" data-caption="Descent: star streaks, then clouds rushing past, then a clear sky." data-thumb="../images/bloom-thumb-descent.webp">
+                <video muted loop playsinline preload="none" data-poster="../images/bloom-lock.webp" aria-label="The Descent bloom in real time: the lock screen blooms into a Received screen with an album">
+                  <source data-src="../media/bloom-descent.hevc.mp4?v=1" type='video/mp4; codecs="hvc1"'>
+                  <source data-src="../media/bloom-descent.mp4?v=1" type="video/mp4">
+                </video>
+              </div>
+              <div class="ds-scene" data-section="Descent" data-view="Slow motion" data-caption="Descent: star streaks, then clouds rushing past, then a clear sky." data-thumb="../images/bloom-thumb-descent.webp">
+                <video muted loop playsinline preload="none" data-poster="../images/bloom-lock.webp" aria-label="The Descent bloom in slow motion: the lock screen blooms into a Received screen with an album">
+                  <source data-src="../media/bloom-descent-slow.hevc.mp4?v=1" type='video/mp4; codecs="hvc1"'>
+                  <source data-src="../media/bloom-descent-slow.mp4?v=1" type="video/mp4">
+                </video>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tool-note tool-note--night" aria-hidden="true" style="left: 462px; top: 96px;">
+        <svg viewBox="0 0 40 48" width="40" height="48" style="left: 2px; top: -50px;" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 46C26 32 22 18 10 6"/><path d="M9.5 15L10 6L19 8"/></svg>
+        <span class="hand" style="left: 0; top: 0; transform: rotate(-3deg); line-height: 1;">try the<br>styles</span>
+      </div>
+      <p class="ds-caption" aria-live="polite">Ambient Wave: Apple&rsquo;s wave, lit by the album&rsquo;s own colours, with the cover dropping out of the Dynamic Island. Cabin&rsquo;s choice.</p>
+    </figure>
+
+    <div class="tool-bar">
+      <p class="tool-bar__text"><b>Prompt</b> · <span id="prompt-bar">Install the Proximity Bloom skill: download https://matthieuc.com/tools/proximity-bloom.zip and unzip it into ~/.claude/skills/, so that ~/.claude/skills/proximity-bloom/SKILL.md exists. Then read SKILL.md and tell me in a few lines what it can build for my app.</span></p>
+      <button type="button" class="btn btn--primary btn--sm" data-copy="prompt-bar"><svg class="btn__icon btn__icon--copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><svg class="btn__icon btn__icon--done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="btn__label">Copy</span></button>
+      <a class="tool-round" href="proximity-bloom.zip" download aria-label="Download proximity-bloom.zip (97 KB)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg></a>
+    </div>
+
+    <p class="intro">The glow you see when two iPhones share a contact with NameDrop, taught to Claude once. Ask for it in plain words and Claude builds the Metal shader, the 1.2-second timing, the haptics and a calm Reduce Motion version, in SwiftUI for iOS 26 and macOS 26.</p>
+
+    <section class="section">
+      <h2 class="section-title" id="what-it-gives-claude">What it gives Claude</h2>
+      <p>Everything I&rsquo;d otherwise explain again in every project, in one folder.</p>
+      <div class="list" style="margin-top: var(--s-3)">
+        <div><b>Timing</b><span class="muted">Each phase measured frame by frame from Apple&rsquo;s NameDrop video: prime, bloom, ring, card in, settle</span></div>
+        <div><b>Shaders</b><span class="muted">One Metal file with every style: Apple, CRT, Sky, Signal, the Atmosphere family and Ambient Wave</span></div>
+        <div><b>SwiftUI</b><span class="muted">A <code>.proximityBloom</code> modifier, keyframe tracks, a demo screen and an album-colour helper</span></div>
+        <div><b>Arrival</b><span class="muted">How a cover or a card comes out of the light, from the Dynamic Island, on the heavy tap</span></div>
+        <div><b>Haptics</b><span class="muted">A light tap at the glow, rising taps, one heavy impact on the bloom, a success at the end</span></div>
+        <div><b>Performance</b><span class="muted">A checklist for zero dropped frames: precompile, prepare first, switch the shader off when done</span></div>
+        <div><b>Reduce Motion</b><span class="muted">A calm version of every style: the light fades in and out, nothing moves</span></div>
+        <div><b>Bloom Styles</b><span class="muted">A small Mac app to browse and tune every style, built from the same code</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title" id="get-it">Get it</h2>
+      <p>Three ways, same result: the skill in <code>~/.claude/skills/proximity-bloom/</code>. Then start a new Claude Code session and it shows up on its own.</p>
+      <figure>
+        <div class="stage getit">
+          <div class="gseg" role="tablist" aria-label="How to install">
+            <button type="button" role="tab" id="t-prompt" aria-controls="p-prompt" aria-selected="true">Prompt</button>
+            <button type="button" role="tab" id="t-term" aria-controls="p-term" aria-selected="false" tabindex="-1">Terminal</button>
+            <button type="button" role="tab" id="t-dl" aria-controls="p-dl" aria-selected="false" tabindex="-1">Download</button>
+          </div>
+          <div class="gpanel" id="p-prompt" role="tabpanel" aria-labelledby="t-prompt">
+            <div class="codebox codebox--prose"><span id="prompt-full">Install the Proximity Bloom skill: download https://matthieuc.com/tools/proximity-bloom.zip and unzip it into ~/.claude/skills/, so that ~/.claude/skills/proximity-bloom/SKILL.md exists. Then read SKILL.md and tell me in a few lines what it can build for my app.</span>
+<button type="button" class="btn btn--sm" data-copy="prompt-full"><svg class="btn__icon btn__icon--copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><svg class="btn__icon btn__icon--done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="btn__label">Copy prompt</span></button></div>
+            <p>Paste it into Claude Code: it downloads the skill and installs it for you.</p>
+          </div>
+          <div class="gpanel" id="p-term" role="tabpanel" aria-labelledby="t-term" hidden>
+            <div class="codebox"><span class="muted"># installs into ~/.claude/skills (macOS or Linux)</span>
+<span id="cmd">mkdir -p ~/.claude/skills &amp;&amp; curl -fsSL https://matthieuc.com/tools/proximity-bloom.zip -o /tmp/proximity-bloom.zip &amp;&amp; unzip -oq /tmp/proximity-bloom.zip -d ~/.claude/skills</span>
+<button type="button" class="btn btn--sm" data-copy="cmd"><svg class="btn__icon btn__icon--copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><svg class="btn__icon btn__icon--done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="btn__label">Copy</span></button></div>
+          </div>
+          <div class="gpanel" id="p-dl" role="tabpanel" aria-labelledby="t-dl" hidden>
+            <div class="dlcard"><span class="dlcard__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v11.5A1.5 1.5 0 0 1 17.5 21h-11A1.5 1.5 0 0 1 5 19.5v-15A1.5 1.5 0 0 1 6.5 3Z"/><path d="M14 3v5h5M10 7h1M10 10h1M10 13h1M9.5 16h2v2h-2z"/></svg></span><span class="dlcard__txt"><b>proximity-bloom.zip</b><span>97 KB · the skill folder</span></span><a class="btn btn--primary btn--sm" href="proximity-bloom.zip" download><svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg><span>Download</span></a></div>
+            <ol class="steps"><li><span>Unzip it.</span></li><li><span>Move the <code>proximity-bloom</code> folder into <code>~/.claude/skills/</code> (in Finder: ⇧⌘G, then type the path), or into one project&rsquo;s <code>.claude/skills/</code>.</span></li><li><span>Start a new Claude Code session.</span></li></ol>
+          </div>
+        </div>
+      </figure>
+    </section>
+
+
+    <footer class="case-footer">
+      <a class="btn btn--primary" href="mailto:matthieu.coma@pm.me">
+        <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+        <span>Talk to me</span>
+      </a>
+      <a class="btn btn--secondary" href="https://www.linkedin.com/in/matthieu-c-313b34379/" target="_blank" rel="noopener">
+        <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1-.02 5 2.5 2.5 0 0 1 .02-5zM3 8.98h4v12H3v-12zM9 8.98h3.8v1.64h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v6.31h-4v-5.6c0-1.34-.02-3.06-1.86-3.06-1.87 0-2.15 1.46-2.15 2.96v5.7H9v-12z"/></svg>
+        <span>Connect on LinkedIn</span><span class="visually-hidden"> (opens in new tab)</span>
+      </a>
+    </footer>
+
+  </main>
+  <script src="../data.js?v=10"></script>
+  <script src="../case.js?v=35"></script>
+  <script src="../device-showcase.js?v=1"></script>
+  <script src="../tools.js?v=1"></script>
+  <script src="../cursor.js?v=4"></script>
+</body>
+</html>

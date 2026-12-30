@@ -89,31 +89,55 @@ window.PROJECTS = [
     overview:
       "Alan wanted to help members build healthier relationships with their screens. The challenge was turning a hard, abstract goal (spending less time on your phone) into something motivating, playful and easy to stick with.",
   },
+  // ---- Tools: skills I made, free to copy. Each card plays its demo while it's on
+  // screen and has a "Copy prompt" capsule (script.js). `prompt` is what it copies;
+  // `demo.items` are the clips (media/<src>.mp4 + .hevc.mp4) or stills it cycles through,
+  // named by the glass tabs above the device.
   {
-    id: "cyberchat",
-    page: "cyberchat",
-    badge: "Showcase",
-    image: "images/cyberchat.webp",
-    imageDark: "images/cyberchat-dark.webp",
-    name: "CyberChat",
+    id: "proximity-bloom",
+    page: "tools/proximity-bloom",
+    badge: "Skill",
+    tool: true,
+    image: "images/tool-proximity-bloom.webp",
+    name: "Proximity Bloom",
     year: "2026",
-    tagline: "Privacy by design",
+    tagline: "A NameDrop glow, as a skill",
     description:
-      "A private messaging app built around anonymity. No logs, no accounts, just a unique key generated at onboarding.",
-    accent: "#0f3d2e",
-    screen: "cyberchat",
-    role: "Product designer: UX Designer, Visual design, Prototype",
-    team: "Self-initiated concept",
-    // Hover preview on the feed card: the key screens, in the order a user meets them
-    preview: {
-      name: "CyberChat",
-      stills: [
-        { label: "ID key", src: "images/feed-cyberchat-1.webp" },
-        { label: "Profile", src: "images/feed-cyberchat-2.webp" },
-        { label: "Donation", src: "images/feed-cyberchat-3.webp" },
+      "The animation Cabin plays when an album arrives from the Mac, packaged so Claude can build it in any SwiftUI app.",
+    prompt:
+      "Install the Proximity Bloom skill: download https://matthieuc.com/tools/proximity-bloom.zip and unzip it into ~/.claude/skills/, so that ~/.claude/skills/proximity-bloom/SKILL.md exists. Then read SKILL.md and tell me in a few lines what it can build for my app.",
+    demo: {
+      device: "iphone",
+      v: 1,
+      still: "images/bloom-received.webp",   // shown instead of the clips under reduced motion / Save-Data
+      items: [
+        { label: "Ambient Wave", src: "media/bloom-wave", poster: "images/bloom-wave-lock.webp" },
+        { label: "Apple", src: "media/bloom-apple", poster: "images/bloom-lock.webp" },
+        { label: "CRT", src: "media/bloom-crt", poster: "images/bloom-lock.webp" },
       ],
     },
-    overview:
-      "A concept exploring what messaging looks like when privacy comes first: no accounts, no logs, and a single unique key generated at onboarding as the only identity.",
+  },
+  {
+    id: "device-showcase",
+    page: "tools/device-showcase",
+    badge: "Skill",
+    tool: true,
+    image: "images/tool-device-showcase.webp",
+    name: "Device Showcase",
+    year: "2026",
+    tagline: "Present work like a keynote",
+    description:
+      "Your app on a MacBook or iPhone screen, glass tabs to switch sections and views, and a focus mode that folds them into a notch menu. Plain HTML, CSS and JavaScript.",
+    prompt:
+      "Install the Device Showcase skill: download https://matthieuc.com/tools/device-showcase.zip and unzip it into ~/.claude/skills/, so that ~/.claude/skills/device-showcase/SKILL.md exists. Then read SKILL.md and ask me what to showcase.",
+    demo: {
+      device: "mac",
+      items: [
+        { label: "Write", src: "images/studio-w-text.webp" },
+        { label: "Topics", src: "images/studio-topics.webp" },
+        { label: "Instagram", src: "images/studio-ig-museum.webp" },
+        { label: "Reel", src: "images/studio-rl-evening.webp" },
+      ],
+    },
   },
 ];

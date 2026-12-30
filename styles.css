@@ -287,6 +287,71 @@ a { color: inherit; }
 /* no hover growth (the cursor already says it's a link); a press settles it a touch */
 .project:active .project__image { transform: scale(.985); }
 
+/* ---------------- Tools ----------------
+   A tool's card: its demo in a device on a dark stage (both themes), the glass
+   tabs naming what plays, and a "Copy prompt" capsule over the stage's corner.
+   Sized with container units so the composition scales as one piece. */
+.tool-card { position: relative; }
+.tool-stage {
+  position: relative; aspect-ratio: 16 / 9; container-type: inline-size;
+  background: radial-gradient(120% 90% at 50% 0%, #2a2a2d 0%, #161618 55%, #0d0d0e 100%);
+  border-color: rgba(255, 255, 255, .06);
+}
+:root[data-theme="dark"] .tool-stage { border-color: rgba(255, 255, 255, .12); }
+.tool-tabs {
+  position: absolute; z-index: 2; top: 2.6cqw; left: 50%; transform: translateX(-50%);
+  display: inline-flex; padding: .45cqw; border-radius: 999px;
+  background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .16);
+  font: 500 clamp(9px, 1.95cqw, 12px)/1 var(--sans); white-space: nowrap;
+}
+.tool-tabs span { padding: .8em 1.15em; border-radius: 999px; color: rgba(255, 255, 255, .55); transition: color .3s ease, background-color .3s ease; }
+.tool-tabs span.on { color: #fff; background: rgba(255, 255, 255, .14); box-shadow: inset 0 .5px 0 rgba(255, 255, 255, .22); }
+.tool-dev { position: absolute; left: 50%; transform: translateX(-50%); }
+.tool-dev__frame { position: relative; z-index: 1; display: block; width: 100%; height: auto; pointer-events: none; }
+.tool-dev__screen { position: absolute; overflow: hidden; background: #000; }
+.tool-dev__screen video, .tool-dev__screen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+/* iPhone 16: the phone rises from the bottom edge, its screen is what matters */
+.tool-stage--iphone .tool-dev { top: 10.5cqw; width: 30cqw; filter: drop-shadow(0 3cqw 4cqw rgba(0, 0, 0, .45)); }
+.tool-stage--iphone .tool-dev__screen {
+  left: 6.47%; top: 3.21%; width: 87.06%; height: 93.58%;
+  -webkit-mask: url("images/mask-iphone16-screen.png") 0 0 / 100% 100% no-repeat;
+          mask: url("images/mask-iphone16-screen.png") 0 0 / 100% 100% no-repeat;
+}
+/* MacBook Pro 14": stills cross-fade on its screen */
+.tool-stage--mac .tool-dev { top: 9.5cqw; width: 58cqw; }   /* the base clears the Copy prompt capsule */
+.tool-stage--mac .tool-dev__screen { left: 10.77%; top: 11.25%; width: 78.46%; height: 77.5%; }
+.tool-stage--mac .tool-dev__screen img { position: absolute; inset: 0; opacity: 0; transition: opacity .6s ease; }
+.tool-stage--mac .tool-dev__screen img.on { opacity: 1; }
+
+.tool-copy {
+  position: absolute; z-index: 3; left: 12px; bottom: 12px;
+  display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px 0 11px;
+  border: 0; border-radius: 999px; cursor: pointer;
+  background: rgba(245, 245, 247, .94); color: #111;
+  font: 500 12.5px/1 var(--sans); white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .3);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .18s ease, transform .12s var(--ease-out), opacity .5s ease .25s;
+}
+.tool-copy svg { width: 14px; height: 14px; flex: none; }
+.tool-copy:hover { background: #fff; }
+.tool-copy:active { transform: scale(.96); }
+.tool-copy:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.tool-copy__key { display: none; font: 500 11px/1 var(--sans); padding: 3px 6px; margin-left: 2px; border-radius: 6px; background: rgba(0, 0, 0, .08); }
+.tool-copy.is-done .tool-copy__key { visibility: hidden; }
+@media (hover: hover) and (pointer: fine) { .tool-copy__key { display: inline-block; } }
+/* the capsule rises in with its card */
+.js .tool-copy { opacity: 0; }
+.js .project.in + .tool-copy { opacity: 1; }
+.js .project.in.is-static + .tool-copy { transition-delay: 0s; }
+.project:active ~ .tool-copy { transform: scale(.985); }
+@media (max-width: 600px) {                               /* small stage: the capsule sits under it, off the device */
+  .tool-copy { position: relative; left: 0; bottom: 0; margin-top: 12px; box-shadow: 0 0 0 .5px rgba(0, 0, 0, .1), 0 2px 8px rgba(0, 0, 0, .08); }
+  .tool-stage--mac .tool-dev { width: 66cqw; }
+}
+@media (prefers-reduced-transparency: reduce) { .tool-copy { background: #f5f5f7; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+
 /* ---------------- Personal ---------------- */
 .personal {
   margin-top: var(--s-12);
@@ -434,4 +499,5 @@ html.returning body { animation: feed-return .4s var(--ease-out) both; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
   .reveal, .project { opacity: 1; transform: none; }
+  .js .tool-copy { opacity: 1; }
 }
