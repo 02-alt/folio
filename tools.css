@@ -1,0 +1,104 @@
+/* ============================================================
+   Tool pages (tools/*.html): a skill, presented on the stage layout.
+   The demo is a Device Showcase stage (device-showcase.css), then the
+   prompt bar, then "Get it" (Prompt / Terminal / Download).
+   Loaded after case.css, stage.css and device-showcase.css.
+   ============================================================ */
+body.tool-page { --case-col: 648px; }   /* 600px of text + the wrap's side padding, like the stage case studies */
+@media (min-width: 1100px) and (max-width: 1359px) { body.tool-page .toc { display: block; } }
+
+/* The hero is the stage itself: no card of its own (the Device Showcase draws one) */
+.tool-hero.case-hero { position: relative; margin: var(--s-3) 0 0; border: 0; border-radius: 0; background: none; overflow: visible; }
+
+/* Device Showcase on this site: light follows the site's own toggle (not the OS);
+   the Bloom stage is always night, like the phone screen it shows */
+:root:not([data-theme="dark"]) .tool-page .ds:not(.ds--night) { color-scheme: light; }
+.tool-page .ds.ds--night { color-scheme: dark; }
+.tool-page .ds { --ds-sans: var(--sans); }
+.tool-page .ds-caption { max-width: 440px; min-height: calc(2 * 1.42em); margin: var(--s-2) auto 0; text-align: center; font-size: 14px; line-height: 1.42; color: var(--case-muted); text-wrap: balance; }
+
+/* Handwritten pointer to the controls (wide screens only: it needs the stage's side room) */
+.tool-note { position: absolute; z-index: 4; pointer-events: none; color: var(--hand-ink); }
+.tool-note .hand { position: absolute; white-space: nowrap; font-size: 20px; }
+.tool-note svg { position: absolute; overflow: visible; }
+.ds--night ~ .tool-note, .tool-note--night { color: #d1d1d6; }
+@media (max-width: 680px) { .tool-note { display: none; } }
+
+/* Prompt bar: the prompt, Copy, and the download */
+.tool-bar {
+  display: flex; align-items: center; gap: 8px; margin-top: var(--s-2);
+  padding: 6px 6px 6px 18px; border-radius: 999px;
+  background: var(--case-fill); box-shadow: inset 0 0 0 1px var(--case-hair);
+}
+.stagecase .tool-bar__text { flex: 1; min-width: 0; font-size: 14px; line-height: 1.3; color: var(--case-muted); white-space: nowrap; text-wrap: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tool-bar__text b { color: var(--case-ink); font-weight: 500; }
+.tool-page .btn--sm { min-height: 36px; padding: 0 16px; font-size: 14px; gap: 6px; }
+.tool-page .btn--sm .btn__icon { width: 16px; height: 16px; }
+.tool-round {
+  flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--btn-secondary-bg); color: var(--case-ink); box-shadow: inset 0 0 0 1px var(--case-hair);
+  transition: background-color .18s ease, transform .12s var(--ease-out);
+}
+.tool-round:hover { background: var(--btn-secondary-bg-hover); }
+.tool-round:active { transform: scale(.94); }
+.tool-round:focus-visible, .tool-page .btn:focus-visible { outline: 2px solid var(--case-blue); outline-offset: 2px; }
+.tool-round svg { width: 16px; height: 16px; }
+.tool-round::before { content: ""; position: absolute; inset: -4px; }   /* 44pt hit area */
+.tool-round { position: relative; }
+:root[data-theme="dark"] .tool-round { background: #2c2c2e; }
+.is-done .btn__icon--copy { display: none; }
+.btn__icon--done { display: none; }
+.is-done .btn__icon--done { display: block; }
+
+.tool-page .intro + .intro { margin-top: var(--s-2); }
+
+/* Get it: Prompt / Terminal / Download */
+.getit { padding: 20px 24px 24px; }
+.gseg { position: relative; display: flex; width: fit-content; margin: 0 auto 20px; padding: 2px; border-radius: 999px; background: rgba(118, 118, 128, .12); }
+.gseg button {
+  position: relative; min-width: 84px; height: 30px; padding: 0 14px; border: 0; border-radius: 999px; background: none; cursor: pointer;
+  font: 500 13px/1 var(--sans); color: var(--case-muted); -webkit-tap-highlight-color: transparent; transition: color .2s ease;
+}
+.gseg button::before { content: ""; position: absolute; inset: -7px 0; }   /* 44pt hit area */
+.gseg button[aria-selected="true"] { color: var(--case-ink); background: var(--stage-card); box-shadow: 0 1px 3px rgba(0, 0, 0, .12), 0 0 0 .5px rgba(0, 0, 0, .04); }
+.gseg button:not([aria-selected="true"]):hover { color: var(--case-ink); }
+.gseg button:focus-visible { outline: 2px solid var(--case-blue); outline-offset: 2px; }
+.gpanel[hidden] { display: none; }
+.gpanel > p { font-size: 14px; line-height: 1.42; color: var(--case-muted); text-align: center; margin-top: 14px; text-wrap: balance; }
+.gpanel code { font-size: 13px; }
+.codebox {
+  position: relative; background: #111113; color: #f5f5f7; border-radius: 14px; padding: 16px 18px 58px;
+  font: 13px/1.6 ui-monospace, "SF Mono", Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere;
+  box-shadow: 0 0 0 .5px rgba(255, 255, 255, .1);
+}
+.codebox--prose { font: 15px/1.5 var(--sans); }
+.codebox .muted { color: #8e8e93; }
+.codebox .btn { position: absolute; right: 10px; bottom: 10px; background: #2c2c2e; color: #f5f5f7; }
+.codebox .btn:hover { background: #3a3a3c; }
+.dlcard { display: flex; align-items: center; gap: 14px; background: var(--stage-card); border-radius: 14px; padding: 14px 14px 14px 16px; box-shadow: 0 0 0 .5px var(--case-hair); }
+.dlcard__icon { flex: none; width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: var(--case-fill); color: var(--case-muted); }
+.dlcard__icon svg { width: 20px; height: 20px; }
+.dlcard__txt { flex: 1; min-width: 0; font-size: 15px; line-height: 1.3; }
+.dlcard__txt b { display: block; font-weight: 600; }
+.dlcard__txt span { font-size: 13px; color: var(--case-muted); }
+.steps { list-style: none; counter-reset: s; margin: 14px 0 0; padding: 0; }
+.steps li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; padding: 9px 0; font-size: 14px; line-height: 1.42; }
+.steps li::before { counter-increment: s; content: counter(s); width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 600; background: var(--stage-card); color: var(--case-muted); box-shadow: 0 0 0 .5px var(--case-hair); }
+.steps code, .tool-page .list code { font-size: 12.5px; background: var(--stage-card); padding: 1px 6px; border-radius: 6px; box-shadow: 0 0 0 .5px var(--case-hair); }
+
+/* In Cabin: three moments of the Received screen, in the site's own iPhone bezel */
+.tool-night { background: radial-gradient(120% 90% at 50% 0%, #2a2a2d 0%, #161618 55%, #0d0d0e 100%); }
+.trio { display: flex; justify-content: center; gap: 20px; height: 330px; padding: 32px 16px 0; overflow: hidden; }
+.trio .device--iphone { width: 150px; flex: none; filter: drop-shadow(0 14px 22px rgba(0, 0, 0, .45)); }
+.trio .device__screen img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 520px) { .trio { gap: 10px; height: 250px; } .trio .device--iphone { width: 31%; } }
+
+@media (max-width: 680px) {
+  .getit { padding: 16px 14px 18px; }
+  .gseg button { min-width: 0; padding: 0 12px; }
+}
+@media (max-width: 600px) {                               /* five style names fit the phone width; focus moves off the top row */
+  .tool-page .ds-seg__btn { min-width: 0; padding: 0 10px; font-size: 12px; }
+  .tool-page .ds-btn--focus { top: auto; bottom: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .gseg button, .tool-round { transition: none; } }

@@ -3,163 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CyberChat · Showcase · Matthieu</title>
-  <meta name="description" content="CyberChat: privacy by design. A showcase of the final screens for an anonymous messaging concept." />
-
-  <!-- Favicon / touch icon -->
+  <!-- CyberChat was retired (Dec 2026). Old links land on the home page. -->
+  <title>Matthieu — Product Designer</title>
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="https://matthieuc.com/" />
+  <script>location.replace("/");</script>
+  <meta http-equiv="refresh" content="0; url=/" />
   <link rel="icon" type="image/png" href="images/favicon.png" media="(prefers-color-scheme: light)" />
   <link rel="icon" type="image/png" href="images/favicon-dark.png" media="(prefers-color-scheme: dark)" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Matthieu" />
-  <meta property="og:title" content="CyberChat · Showcase · Matthieu" />
-  <meta property="og:description" content="CyberChat: privacy by design. A showcase of the final screens for an anonymous messaging concept." />
-  <meta property="og:url" content="https://matthieuc.com/cyberchat" />
-  <meta property="og:image" content="https://matthieuc.com/images/social-preview.png" />
-  <meta property="og:image:width" content="4800" />
-  <meta property="og:image:height" content="2520" />
-  <meta property="og:image:alt" content="Matthieu's Portfolio" />
-
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="CyberChat · Showcase · Matthieu" />
-  <meta name="twitter:description" content="CyberChat: privacy by design. A showcase of the final screens for an anonymous messaging concept." />
-  <meta name="twitter:image" content="https://matthieuc.com/images/social-preview.png" />
-
-  <link rel="preload" href="fonts/Inter-opsz-wght-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <!-- Apply the saved appearance before first paint (no light flash in dark mode) -->
-  <script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("theme");if(t==="dark")document.documentElement.dataset.theme="dark";}catch(e){}</script>
-  <link rel="stylesheet" href="styles.css?v=18" />
-  <link rel="stylesheet" href="cursor.css?v=1" />
-  <link rel="stylesheet" href="case.css?v=54" />
-  <link rel="stylesheet" href="stage.css?v=7" />
-  <link rel="preload" href="fonts/MyHand.ttf" as="font" type="font/ttf" crossorigin />
+  <style>body { margin: 0; min-height: 100vh; display: grid; place-items: center; font: 16px/1.5 -apple-system, system-ui, sans-serif; color-scheme: light dark; } a { color: inherit; }</style>
 </head>
-<body class="case" data-project="cyberchat">
-  <main class="case-wrap stagecase">
-
-    <div class="case-top">
-      <a class="case-back" href="/">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-        Back
-      </a>
-      <span class="case-eyebrow">CyberChat · 2026 · Showcase</span>
-    </div>
-
-    <h1 class="case-title">CyberChat</h1>
-    <p class="case-sub">A messaging concept</p>
-
-    <p class="intro">A messaging app built around anonymity: no email, no phone number, just a unique key generated at onboarding. Its retro identity takes after the Signal Foundation.</p>
-
-    <figure>
-      <div class="case-hero"><img src="images/cyberchat.webp" data-dark="images/cyberchat-dark.webp" alt="CyberChat: anonymous messaging concept" /></div>
-      <figcaption>Anonymous by default.</figcaption>
-    </figure>
-
-    <p class="statement"><span aria-hidden="true">Privacy by <span class="edit"><s>settings<svg viewBox="0 0 100 12" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path pathLength="1" d="M1 7.5C20 5 42 8.5 61 5.8S88 4.2 99 6.2"/></svg></s><span class="hand edit__new">design</span><svg class="edit__caret" width="14" height="10" viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M1.5 8.5 7 1.8l5.5 6.4"/></svg></span>.</span><span class="visually-hidden">Privacy by design, not by settings.</span></p>
-    <p>Five screens, from the first launch to the receipt.</p>
-
-    <section class="section">
-      <h2 class="section-title">The ID key</h2>
-      <p>The first thing the app does: generate your unique identifier and hand it to you.</p>
-      <figure>
-        <div class="stage"><img class="wide" src="images/cc-welcome.png" alt="CyberChat onboarding: “Welcome Matthieu! Join Cyberchat”" width="2838" height="1272" loading="lazy" /></div>
-        <figcaption>“Welcome Matthieu! Join Cyberchat.”</figcaption>
-      </figure>
-      <figure>
-        <div class="stage"><div class="canvas" style="--h: 380px">
-        <img class="phone" src="images/cc-idkey.png" alt="CyberChat: ID key generation screen" width="1137" height="1422" loading="lazy" style="left: 32px; top: 32px; width: 300px;" />
-        <svg class="arrows" viewBox="0 0 600 380" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M344.0 255.0C323.0 245.0 302.0 266.0 284.0 260.0"/><path pathLength="1" class="head" d="M292.8 258.2L284.0 260.0L290.0 266.7"/><path pathLength="1" d="M344.0 337.0C324.4 327.0 304.8 356.0 288.0 350.0"/><path pathLength="1" class="head" d="M296.9 348.4L288.0 350.0L293.8 356.9"/></svg>
-        <span class="hand cnote" style="left: 352px; top: 244px;">store it<br>somewhere safe</span>
-        <span class="hand cnote" style="left: 352px; top: 326px;">your only<br>identity</span>
-        </div></div>
-        <figcaption>Your ID key is the only way back into your session.</figcaption>
-      </figure>
-    </section>
-
-    <section class="section">
-      <h2 class="section-title">Chats &amp; calls</h2>
-      <p>Chats and calls live on the same page, one tap apart.</p>
-      <figure>
-        <div class="stage"><div class="canvas" style="--h: 320px">
-        <img class="phone" src="images/cc-chats.png" alt="CyberChat: chats list with read receipts and unread markers" width="1083" height="1041" loading="lazy" style="left: 32px; top: 32px; width: 300px;" />
-        <svg class="arrows" viewBox="0 0 600 320" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M344.0 147.0C330.0 137.0 316.0 156.0 304.0 150.0"/><path pathLength="1" class="head" d="M313.0 149.5L304.0 150.0L309.0 157.5"/></svg>
-        <span class="hand cnote" style="left: 352px; top: 136px;">read receipts</span>
-        </div></div>
-        <figcaption>Status dots, timestamps and read receipts, nothing else competing for attention.</figcaption>
-      </figure>
-    </section>
-
-    <section class="section">
-      <h2 class="section-title">Smart context</h2>
-      <p>A small card under each contact shows encryption status and shared groups.</p>
-      <figure>
-        <div class="stage"><div class="canvas" style="--h: 420px">
-        <img class="phone" src="images/cc-context.png" alt="CyberChat: conversation with a “Crypted chat · Member of 22 studio” context card" width="1371" height="2799" loading="lazy" style="left: 32px; top: 28px; width: 240px;" />
-        <svg class="arrows" viewBox="0 0 600 420" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M344.0 197.0C303.4 187.0 262.8 213.0 228.0 207.0"/><path pathLength="1" class="head" d="M236.4 203.9L228.0 207.0L234.9 212.8"/></svg>
-        <span class="hand cnote" style="left: 352px; top: 186px;">who you're talking to,<br>before the first word</span>
-        </div></div>
-        <figcaption>“Crypted chat. Member of 22 studio.” Trust conditions, visible before you type.</figcaption>
-      </figure>
-    </section>
-
-    <section class="section">
-      <h2 class="section-title">Profile &amp; settings</h2>
-      <p>A dithered avatar, your join date, and everything that shapes your account.</p>
-      <figure>
-        <div class="stage"><div class="canvas" style="--h: 340px">
-        <img class="phone" src="images/cc-profile.png" alt="CyberChat: profile screen with privacy, linked devices and donate settings" width="1086" height="1185" loading="lazy" style="left: 32px; top: 32px; width: 300px;" />
-        <svg class="arrows" viewBox="0 0 600 340" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path pathLength="1" d="M342 233c3 -.3 5 .2 6 .3M348 233c.6 35 -.4 70 .3 104M348 337c-2 .4 -4 -.1 -6 .3"/></svg><span class="hand cnote" style="left: 364px; top: 270px;">privacy, devices,<br>donations: one place</span></div></div>
-        <figcaption>Privacy, linked devices and donations, from a single screen.</figcaption>
-      </figure>
-    </section>
-
-    <section class="section">
-      <h2 class="section-title">Privacy over profit</h2>
-      <p>Donations instead of ads or tracking: funded by users, with no compromise.</p>
-      <figure>
-        <div class="stage"><div class="canvas" style="--h: 320px">
-        <img class="phone" src="images/cc-payment.png" alt="CyberChat: “Privacy over profit” donation screen, top: header, profile and pitch" width="1086" height="1173" loading="lazy" style="left: 32px; top: 50px; width: 250px;" />
-        <img class="phone" src="images/cc-payment-bottom.png?v=7" alt="CyberChat: donation screen, bottom: preset amounts, custom field and Donate button" width="479" height="517" loading="lazy" style="left: 318px; top: 0px; width: 250px;" />
-        </div></div>
-        <figcaption>“Private messaging, funded by you.” The same screen, top and bottom: a one-off or recurring donation.</figcaption>
-      </figure>
-      <figure>
-        <div class="stage"><div class="canvas" style="--h: 360px">
-        <img class="phone" src="images/cc-receipt.png" alt="CyberChat: payment receipt confirming a donation to the Cyberchat Association" width="912" height="1203" loading="lazy" style="left: 32px; top: 32px; width: 280px;" />
-        <svg class="arrows" viewBox="0 0 600 360" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M344.0 223.0C325.1 213.0 306.2 234.0 290.0 228.0"/><path pathLength="1" class="head" d="M298.9 226.5L290.0 228.0L295.7 234.9"/></svg>
-        <span class="hand cnote" style="left: 352px; top: 212px;">plain, itemised,<br>no dark patterns</span>
-        </div></div>
-        <figcaption>A plain receipt closes the loop.</figcaption>
-      </figure>
-    </section>
-
-    <section class="section">
-      <h2 class="section-title" id="team">Team</h2>
-      <div class="stage team">
-        <ul class="team__list">
-            <li><span class="team__av" aria-hidden="true">M</span><span><b>Matthieu</b> <span class="team__role">Product designer, self-initiated concept</span></span></li>
-        </ul>
-      </div>
-    </section>
-
-    <footer class="case-footer">
-      <a class="btn btn--primary" href="mailto:matthieu.coma@pm.me">
-        <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
-        <span>Talk to me</span>
-      </a>
-      <a class="btn btn--secondary" href="https://www.linkedin.com/in/matthieu-c-313b34379/" target="_blank" rel="noopener">
-        <svg class="btn__icon" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1-.02 5 2.5 2.5 0 0 1 .02-5zM3 8.98h4v12H3v-12zM9 8.98h3.8v1.64h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v6.31h-4v-5.6c0-1.34-.02-3.06-1.86-3.06-1.87 0-2.15 1.46-2.15 2.96v5.7H9v-12z"/></svg>
-        <span>Connect on LinkedIn</span><span class="visually-hidden"> (opens in new tab)</span>
-      </a>
-    </footer>
-
-  </main>
-  <script src="data.js?v=9"></script>
-  <script src="case.js?v=34"></script>
-  <script src="stage.js?v=5"></script>
-  <script src="cursor.js?v=3"></script>
+<body>
+  <p><a href="/">Go to matthieuc.com</a></p>
 </body>
 </html>

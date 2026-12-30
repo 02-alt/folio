@@ -834,6 +834,8 @@
   if (!items.length) return;
 
   var dark = document.documentElement.dataset.theme === "dark";
+  // Pages in a folder (tools/) set data-root="../" so the site-relative paths in data.js resolve
+  var root = document.body.dataset.root || "";
   var sec = document.createElement("nav");
   sec.className = "pmore";
   sec.setAttribute("aria-label", "More projects");
@@ -848,7 +850,7 @@
     var li = document.createElement("li");
     var a = document.createElement("a");
     a.className = "pmore__row";
-    a.href = p.page;
+    a.href = root + p.page;
     a.innerHTML =
       '<span class="pmore__media"><img alt="" loading="lazy" decoding="async"></span>' +
       '<span class="pmore__txt"><span class="pmore__name"></span><span class="pmore__tag"></span></span>' +
@@ -857,8 +859,8 @@
     a.querySelector(".pmore__tag").textContent = p.tagline || "";
     a.querySelector(".pmore__badge").textContent = p.badge || "Case study";
     var img = a.querySelector("img");
-    img.src = dark && p.imageDark ? p.imageDark : p.image;
-    if (p.imageDark) { img.dataset.light = p.image; img.dataset.dark = p.imageDark; }
+    img.src = root + (dark && p.imageDark ? p.imageDark : p.image);
+    if (p.imageDark) { img.dataset.light = root + p.image; img.dataset.dark = root + p.imageDark; }
     // Replace the current project in history instead of pushing a new entry, so
     // chaining projects never stacks up — Back always returns to the feed.
     a.addEventListener("click", function (e) {

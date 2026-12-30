@@ -1,0 +1,329 @@
+/* ==========================================================================
+   Device Showcase · a product stage for the web
+   A rounded card holds a MacBook or iPhone drawn in SVG, with a live UI,
+   image or video on its screen. A segmented control above switches sections,
+   one below switches views. Focus mode lifts the stage to full screen and
+   folds both controls into one notch-style menu at the top.
+
+   Plain CSS, no build step. Pair with device-showcase.js.
+   Tokens live on .ds, so nothing leaks into the host page.
+   ========================================================================== */
+
+.ds {
+  color-scheme: light dark;                     /* follows the OS; [data-theme] on <html> overrides */
+  --ds-ink:        light-dark(#1d1d1f, #f5f5f7);
+  --ds-muted:      light-dark(#6e6e73, #a1a1a6);   /* ≥4.5:1 on the card in both themes */
+  --ds-accent:     light-dark(#0a6cff, #2997ff);   /* focus ring */
+  --ds-bg:         light-dark(#ffffff, #000000);   /* page colour under the focus scrim */
+  --ds-card-top:   light-dark(#fafafb, #1c1c1e);
+  --ds-card-bot:   light-dark(#f2f3f5, #141416);
+  --ds-hair:       light-dark(rgba(0,0,0,.08), rgba(255,255,255,.12));
+  --ds-seg-bg:     light-dark(rgba(0,0,0,.06), rgba(255,255,255,.08));
+  --ds-seg-rim:    light-dark(rgba(0,0,0,.04), rgba(255,255,255,.06));
+  --ds-seg-thumb:  light-dark(#ffffff, #3a3a3c);
+  --ds-seg-shine:  light-dark(rgba(255,255,255,.9), rgba(255,255,255,.14));
+  --ds-btn-bg:     light-dark(rgba(255,255,255,.82), rgba(44,44,46,.82));
+  --ds-btn-hover:  light-dark(#ffffff, #3a3a3c);
+  --ds-radius: 16px;
+  --ds-ease: cubic-bezier(.32, .72, 0, 1);       /* the iOS sheet curve: fast start, long settle, no overshoot */
+  --ds-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  margin: 0;
+  font-family: var(--ds-sans);
+  color: var(--ds-ink);
+}
+:root[data-theme="dark"]  .ds { color-scheme: dark; }
+:root[data-theme="light"] .ds { color-scheme: light; }
+
+/* ---- The stage card ------------------------------------------------------ */
+.ds-stage {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 16px 32px;
+  background: linear-gradient(180deg, var(--ds-card-top), var(--ds-card-bot));
+  border: 1px solid var(--ds-hair);
+  border-radius: var(--ds-radius);
+  color: var(--ds-ink);
+}
+.ds-stage > .ds-device { margin-top: 16px; }           /* 16 + 32 + 16 = the device sits 64px from the top */
+.ds-stage > .ds-seg--views { margin-top: 28px; }
+.ds-stage:not(:has(.ds-seg--sections)) > .ds-device { margin-top: 48px; }
+@media (max-width: 600px) { .ds-stage { padding: 12px 16px; } }
+
+/* ---- Segmented control (sections above, views below) ----------------------
+   A glass capsule: a translucent track with a hairline rim, and a lit thumb
+   that slides under the selected label. One style for both rows (HIG: one
+   control per kind of choice). */
+.ds-seg {
+  position: relative; z-index: 3;
+  display: inline-flex; flex: none; max-width: 100%;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--ds-seg-bg);
+  box-shadow: inset 0 0 0 .5px var(--ds-seg-rim);
+  transition: opacity .3s ease .12s, visibility 0s;
+}
+.ds-seg[data-empty] { visibility: hidden; }             /* a section without views keeps the row's height: the stage never jumps */
+.ds-seg__thumb {
+  position: absolute; top: 2px; bottom: 2px; left: 0; width: 0;
+  border-radius: 999px;
+  background: var(--ds-seg-thumb);
+  box-shadow: 0 1px 3px rgba(0,0,0,.12), 0 0 0 .5px rgba(0,0,0,.04), inset 0 .5px 0 var(--ds-seg-shine);
+  transition: transform .3s var(--ds-ease), width .3s var(--ds-ease);
+}
+.ds-seg.is-still .ds-seg__thumb { transition: none; }
+.ds-seg__btn {
+  position: relative; z-index: 1;
+  flex: none; min-width: 64px; height: 28px; padding: 0 12px;
+  border: 0; border-radius: 999px; background: none;
+  font: 500 13px/1 var(--ds-sans); color: var(--ds-muted);
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: color .2s ease, transform .12s ease;
+}
+.ds-seg__btn::before { content: ""; position: absolute; inset: -8px 0; }   /* 44pt hit area on a 28pt control */
+.ds-seg__btn:hover, .ds-seg__btn[aria-selected="true"], .ds-seg__btn[aria-pressed="true"] { color: var(--ds-ink); }
+.ds-seg__btn:active { transform: scale(.96); }
+.ds-seg__btn:focus-visible { outline: 2px solid var(--ds-accent); outline-offset: 1px; }
+
+/* ---- Devices: SVG frame on top, the screen underneath -----------------------
+   The frame (built by the JS) has a hole where the screen is; the notch and
+   the Dynamic Island are drawn over the screen, like the real thing. The
+   screen rect is overscanned 1 unit under the bezel so rounding never shows
+   a gap. Geometry in frame units: calc(x / frame width * 100%). */
+.ds-device { position: relative; width: 100%; transform-origin: 0 0; }
+.ds-frame { position: relative; z-index: 1; display: block; width: 100%; height: auto; pointer-events: none; }
+.ds-screen {
+  position: absolute; z-index: 0; overflow: hidden;
+  background: var(--ds-screen-bg, #000);
+  isolation: isolate;
+}
+.ds-device::after {                                       /* contact shadow: a gradient, not a filter, so video never re-rasterises */
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  left: 6%; right: 6%; bottom: -3%; height: 8%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(0,0,0,.28), transparent 70%);
+}
+
+/* MacBook Pro 14": frame 1800 × 1068, screen hole 186,36 · 1428 × 928 (≈ 3024 × 1964) */
+.ds-stage[data-device="mac"]    { --ds-ar: 1.6854; --ds-native-w: 1512px; --ds-native-h: 982px; --ds-thumb-ar: 1428 / 928; }
+.ds-stage[data-device="iphone"] { --ds-ar: .4978;  --ds-native-w: 393px;  --ds-native-h: 852px; --ds-thumb-ar: 3 / 4; }
+.ds-device--mac .ds-screen {
+  left: calc(185 / 1800 * 100%); top: calc(35 / 1068 * 100%);
+  width: calc(1430 / 1800 * 100%); height: calc(930 / 1068 * 100%);
+  border-radius: calc(22 / 1430 * 100%) calc(22 / 1430 * 100%) calc(8 / 1430 * 100%) calc(8 / 1430 * 100%) /
+                 calc(22 / 930 * 100%)  calc(22 / 930 * 100%)  calc(8 / 930 * 100%)  calc(8 / 930 * 100%);
+}
+/* iPhone (6.1"): frame 452 × 908, screen hole 26,20 · 400 × 868 (≈ 1179 × 2556) */
+.ds-device--iphone { width: 280px; max-width: 100%; }
+.ds-device--iphone .ds-screen {
+  left: calc(25 / 452 * 100%); top: calc(19 / 908 * 100%);
+  width: calc(402 / 452 * 100%); height: calc(870 / 908 * 100%);
+  border-radius: calc(57 / 402 * 100%) / calc(57 / 870 * 100%);
+}
+.ds-device--iphone::after { left: 14%; right: 14%; bottom: -2%; height: 4%; }
+
+/* ---- Scenes: one per section × view ----------------------------------------
+   The new scene fades in on top; the old one stays opaque underneath until
+   the fade is done, then hides. Switching mid-fade just starts the next fade. */
+.ds-scene {
+  position: absolute; inset: 0; z-index: 0;
+  background: var(--ds-screen-bg, #000);
+  opacity: 0; visibility: hidden;
+  transition: opacity 0s .3s, visibility 0s .3s;
+}
+.ds-scene.is-on { z-index: 1; opacity: 1; visibility: visible; transition: opacity .3s ease; }
+.ds-scene > img, .ds-scene > video, .ds-scene > picture > img {
+  display: block; width: 100%; height: 100%; object-fit: cover; object-position: top;
+}
+/* A live UI or a web page keeps its real size (the device's points: 1512 × 982 on
+   the Mac, 393 × 852 on the iPhone) and is scaled as one piece, so text stays crisp
+   in focus mode. --ds-k is set by the JS from the screen's width. */
+.ds-live {
+  position: absolute; left: 0; top: 0;
+  width: var(--ds-native-w); height: var(--ds-native-h);
+  transform: scale(var(--ds-k, 1)); transform-origin: 0 0;
+}
+.ds-live > iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+
+/* ---- Small round buttons on the card: focus (top right), play/pause (bottom right) */
+.ds-btn {
+  position: absolute; z-index: 4;
+  width: 36px; height: 36px; padding: 0;
+  display: grid; place-items: center;
+  border: 0; border-radius: 50%;
+  background: var(--ds-btn-bg); color: var(--ds-ink);
+  box-shadow: 0 0 0 1px var(--ds-hair), 0 2px 8px rgba(0,0,0,.08);
+  -webkit-backdrop-filter: blur(8px) saturate(180%); backdrop-filter: blur(8px) saturate(180%);
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: opacity .2s ease, background-color .2s ease, transform .12s ease;
+}
+.ds-btn:hover { background: var(--ds-btn-hover); }
+.ds-btn:active { transform: scale(.94); }
+.ds-btn:focus-visible { outline: 2px solid var(--ds-accent); outline-offset: 2px; }
+.ds-btn svg { width: 16px; height: 16px; display: block; }
+.ds-btn[hidden] { display: none; }
+.ds-btn--focus { top: 14px; right: 14px; }
+.ds-btn--play  { bottom: 14px; right: 14px; }
+@media (hover: hover) {                                   /* pointer: the focus button shows on hover, always reachable by keyboard */
+  .ds-stage:not(:hover):not(:focus-within) .ds-btn--focus { opacity: 0; }
+}
+.ds-device.is-zoomable { cursor: zoom-in; }
+
+/* ---- Focus mode -------------------------------------------------------------
+   .is-lifted: the stage is in the top layer (popover) or fixed, above the page.
+   .is-focus:  full-screen layout, the device as large as the viewport allows.
+   .is-open:   scrim and notch menu visible.
+   .is-returning: lifted but laid out exactly over its placeholder, while the
+                  device flies home. */
+.ds-scrim, .ds-island, .ds-close { display: none; }
+.ds-stage.is-lifted {
+  position: fixed; z-index: 2147483000;                 /* fallback when the Popover API is missing */
+  margin: 0; overflow: visible;
+  background: transparent; border-color: transparent; color: var(--ds-ink);
+}
+.ds-stage.is-lifted .ds-scrim, .ds-stage.is-lifted .ds-island, .ds-stage.is-lifted .ds-close { display: block; }
+.ds-stage.is-focus {
+  inset: 0; width: auto; height: auto;
+  display: grid; place-items: center;
+  padding: 82px 56px 32px;                               /* 18 + 44 (the notch) + 20 above, 32 below */
+  border: 0; border-radius: 0;
+  cursor: zoom-out;
+}
+.ds-stage.is-returning { inset: auto; }                  /* top/left/width/height come from the placeholder (JS) */
+.ds-stage.is-lifted::backdrop { background: transparent; }
+.ds-stage.is-focus .ds-device {
+  margin: 0;
+  width: min(100%, calc((100dvh - 114px) * var(--ds-ar)), var(--ds-focus-max, 1600px));
+  max-width: none;
+}
+.ds-stage.is-focus .ds-seg { position: absolute; opacity: 0; visibility: hidden; transition: none; }
+.ds-stage.is-focus .ds-btn--focus { display: none; }
+.ds-stage.is-focus .ds-btn--play { position: fixed; bottom: 20px; right: 20px; }
+@media (max-width: 600px) { .ds-stage.is-focus { padding: 74px 16px 24px; } }
+
+.ds-scrim {
+  position: fixed; inset: 0; z-index: -1;
+  background: color-mix(in srgb, var(--ds-bg) 92%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(140%); backdrop-filter: blur(24px) saturate(140%);
+  opacity: 0; transition: opacity .35s ease;
+}
+.ds-stage.is-open .ds-scrim { opacity: 1; }
+.ds-stage:not(.is-open) .ds-scrim { pointer-events: none; }   /* on its way home, clicks reach the page (and the card can catch it) */
+.ds-close {
+  position: fixed; top: 16px; right: 16px; z-index: 5;
+  width: 36px; height: 36px; padding: 0;
+  border: 0; border-radius: 50%;
+  background: var(--ds-seg-bg); color: var(--ds-ink);
+  cursor: pointer; opacity: 0;
+  transition: opacity .3s ease, background-color .2s ease;
+}
+.ds-close svg { width: 16px; height: 16px; display: block; margin: auto; }
+.ds-close:hover { background: color-mix(in srgb, var(--ds-ink) 12%, transparent); }
+.ds-close:focus-visible { outline: 2px solid var(--ds-accent); outline-offset: 2px; }
+.ds-stage.is-open .ds-close { opacity: 1; }
+
+/* ---- The notch menu ---------------------------------------------------------
+   A black capsule at the top, like the Dynamic Island. Closed it names what is
+   on screen (thumbnail, section, view, chevron); opened it grows into the
+   sections and, for the chosen one, its views as thumbnails. Always black, in
+   both themes: it reads as hardware. */
+.ds-island {
+  position: fixed; z-index: 6;
+  top: max(18px, env(safe-area-inset-top)); left: 50%;
+  transform: translateX(-50%);
+  color: #f5f5f7; font-family: var(--ds-sans);
+  opacity: 0; pointer-events: none;
+  transition: opacity .25s ease;
+  cursor: auto;
+}
+.ds-stage.is-open .ds-island { opacity: 1; pointer-events: auto; }
+.ds-island__shape {
+  position: relative; overflow: hidden;
+  width: var(--w, 200px); height: var(--h, 44px);
+  background: #000; border-radius: 22px;
+  box-shadow: 0 0 0 .5px rgba(255,255,255,.12), 0 12px 32px rgba(0,0,0,.45);
+  transition: width .5s var(--ds-ease), height .5s var(--ds-ease), border-radius .5s var(--ds-ease);
+}
+.ds-island.is-menu .ds-island__shape { border-radius: 30px; }     /* 14px inside: inner corners 16px, concentric */
+.ds-island__pill {
+  position: absolute; left: 0; top: 0;
+  height: 44px; width: max-content;
+  display: flex; align-items: center; gap: 10px;
+  padding: 0 16px 0 6px;
+  font: 500 14px/1 var(--ds-sans); color: inherit;
+  background: none; border: 0; cursor: pointer; white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity .2s ease;
+}
+.ds-island__pill b { font-weight: 600; }
+.ds-island__pill .ds-island__sub { color: rgba(255,255,255,.55); }
+.ds-island__dot {
+  position: relative; flex: none; overflow: hidden;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: radial-gradient(120% 120% at 30% 25%, #f2f2f4, #8e8e93 55%, #3a3a3c);
+  box-shadow: 0 0 0 .5px rgba(255,255,255,.2);
+}
+.ds-island__chev { width: 12px; height: 12px; opacity: .6; }
+.ds-island.is-menu .ds-island__pill { opacity: 0; pointer-events: none; }
+.ds-island__body {
+  position: absolute; left: 0; top: 0;
+  width: min(440px, calc(100vw - 32px)); padding: 14px;
+  opacity: 0; transform: scale(.96); transform-origin: 50% 0;
+  transition: opacity .2s ease, transform .4s var(--ds-ease);
+}
+.ds-island.is-menu .ds-island__body { opacity: 1; transform: none; transition-delay: .12s, .05s; }
+.ds-island__tools {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
+  padding: 2px; border-radius: 999px; background: rgba(255,255,255,.1);
+}
+.ds-island__tools button {
+  position: relative; height: 28px; padding: 0 8px; border: 0; border-radius: 999px;
+  font: 500 13px/1 var(--ds-sans); color: rgba(255,255,255,.7); background: none;
+  cursor: pointer; white-space: nowrap;
+  transition: background-color .2s ease, color .2s ease, transform .12s ease;
+}
+.ds-island__tools button::before { content: ""; position: absolute; inset: -8px 0; }
+.ds-island__tools button[aria-pressed="true"] { background: rgba(255,255,255,.2); color: #fff; }
+.ds-island__opts {
+  display: grid; gap: 8px; justify-content: center;        /* 3 or 4 columns; fewer views stay tile-sized, centred */
+  grid-template-columns: repeat(var(--n, 3), calc((100% - (var(--c, 3) - 1) * 8px) / var(--c, 3)));
+  margin-top: 12px;
+}
+.ds-island__opt { padding: 0; border: 0; background: none; color: rgba(255,255,255,.75); font: inherit; text-align: center; cursor: pointer; }
+.ds-island__opt > span:last-child { display: block; margin: 6px 0 2px; font-size: 12px; font-weight: 500; }
+.ds-island__opt[aria-pressed="true"] { color: #fff; }
+.ds-thumb {
+  position: relative; display: block; overflow: hidden;
+  width: 100%; aspect-ratio: var(--ds-thumb-ar, 4 / 3);
+  border-radius: 16px;
+  background: #1c1c1e center top / cover no-repeat;
+  box-shadow: inset 0 0 0 .5px rgba(255,255,255,.14);
+  transition: box-shadow .2s ease, transform .12s ease;
+}
+.ds-thumb::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inherit; pointer-events: none; }
+.ds-island__opt[aria-pressed="true"] .ds-thumb { box-shadow: 0 0 0 2px #fff; }
+.ds-island__opt:active .ds-thumb, .ds-island__tools button:active { transform: scale(.96); }
+.ds-island__note { grid-column: 1 / -1; padding: 10px 4px 4px; text-align: center; font-size: 13px; line-height: 1.4; color: rgba(255,255,255,.6); }
+.ds-island button:focus-visible { outline: 2px solid #4da3ff; outline-offset: 2px; }
+/* live thumbnails: a clone of the scene, scaled down, inert */
+.ds-mini { position: absolute; inset: 0; pointer-events: none; }
+.ds-mini .ds-scene { opacity: 1; visibility: visible; transition: none; }
+
+/* ---- Scroll lock while lifted ---- */
+.ds-lock, .ds-lock body { overflow: hidden; }
+.ds-lock.ds-lock--gutter { scrollbar-gutter: stable; }
+
+/* ---- Preferences ---- */
+@media (prefers-reduced-motion: reduce) {
+  .ds-seg__thumb, .ds-seg__btn, .ds-btn, .ds-island__shape, .ds-island__body,
+  .ds-island__tools button, .ds-thumb { transition: none; }
+  .ds-scene.is-on { transition-duration: .15s; }
+  .ds-scrim, .ds-island, .ds-close { transition-duration: .15s; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .ds-scrim { background: var(--ds-bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .ds-btn { background: var(--ds-btn-hover); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (forced-colors: active) {
+  .ds-seg__thumb { background: Highlight; }
+  .ds-seg__btn[aria-selected="true"], .ds-seg__btn[aria-pressed="true"] { color: HighlightText; }
+  .ds-island__shape { border: 1px solid CanvasText; }
+}
